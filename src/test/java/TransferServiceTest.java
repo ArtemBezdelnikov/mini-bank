@@ -93,14 +93,14 @@ class TransferServiceTest {
 
         // Assert
         assertTrue(result);
-        assertEquals(9900, from.getBalance());   // 20000 - (10000 + 100)
-        assertEquals(11000, to.getBalance());    // 1000 + 10000
+        assertEquals(9900, from.getBalance());
+        assertEquals(11000, to.getBalance());
     }
 
     @Test
     void transferFailsIfNotEnoughFundsIncludingCommission() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 10050); // хватает на 10000, но не хватает на комиссию 100
+        DebitAccount from = new DebitAccount("1", "Artem", 10050);
         DebitAccount to = new DebitAccount("2", "Ivan", 1000);
         TransferService service = new TransferService(new PercentCommission(1), new ConsoleNotificationService());
 
@@ -159,5 +159,53 @@ class TransferServiceTest {
         assertTrue(result);
         assertEquals(1000, from.getBalance());
         assertEquals(4500, to.getBalance());
+    }
+
+    @Test
+    void sendsExactlyOneNotificationOnSuccessfulTransfer() {
+        // Arrange
+        DebitAccount from = new DebitAccount("1", "Artem", 10000);
+        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        FakeNotificationService notificationService = new FakeNotificationService();
+        TransferService service = new TransferService(new NoCommission(), notificationService);
+
+        // Act
+        boolean result = service.transfer(from, to, 3000);
+
+        // Assert
+        assertTrue(result);
+        assertEquals(1, notificationService.getNotificationCount());
+    }
+
+    @Test
+    void doesNotSendNotificationOnFailedTransfer() {
+        // Arrange
+        DebitAccount from = new DebitAccount("1", "Artem", 1000);
+        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        FakeNotificationService notificationService = new FakeNotificationService();
+        TransferService service = new TransferService(new NoCommission(), notificationService);
+
+        // Act
+        boolean result = service.transfer(from, to, 3000);
+
+        // Assert
+        assertFalse(result);
+        assertEquals(0, notificationService.getNotificationCount());
+        assertNull(notificationService.getLastMessage());
+    }
+
+    @Test
+    void notificationMessageMatchesExpectedText() {
+        // Arrange
+        DebitAccount from = new DebitAccount("1", "Artem", 10000);
+        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        FakeNotificationService notificationService = new FakeNotificationService();
+        TransferService service = new TransferService(new NoCommission(), notificationService);
+
+        // Act
+        service.transfer(from, to, 3000);
+
+        // Assert
+        assertEquals("Transfer 3000.0 completed", notificationService.getLastMessage());
     }
 }
