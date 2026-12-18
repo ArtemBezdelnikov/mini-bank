@@ -1,11 +1,16 @@
 public class TransferService {
     private final CommissionPolicy commissionPolicy;
+    private final NotificationService notificationService;
 
-    public TransferService(CommissionPolicy commissionPolicy) {
+    public TransferService(CommissionPolicy commissionPolicy, NotificationService notificationService) {
         if (commissionPolicy == null) {
             throw new IllegalArgumentException("Commission policy cannot be null");
         }
+        if (notificationService == null) {
+            throw new IllegalArgumentException("Notification service cannot be null");
+        }
         this.commissionPolicy = commissionPolicy;
+        this.notificationService = notificationService;
     }
 
     public boolean transfer(BankAccount from, BankAccount to, double amount) {
@@ -28,6 +33,7 @@ public class TransferService {
         }
 
         to.deposit(amount);
+        notificationService.notify("Transfer " + amount + " completed");
         return true;
     }
 }
