@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public abstract class BankAccount {
     private final String number;
     private final String owner;
@@ -44,5 +46,21 @@ public abstract class BankAccount {
                 + " owner='" + owner + "',\n"
                 + " balance=" + balance + "\n"
                 + "}";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (!(o instanceof BankAccount that)) {
+            return false;
+        }
+        return Objects.equals(number, that.number);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(number);
     }
 }
