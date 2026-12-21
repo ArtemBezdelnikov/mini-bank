@@ -6,7 +6,7 @@ class DebitAccountTest {
     @Test
     void initialBalanceIsSaved() {
         // Arrange & Act
-        DebitAccount account = new DebitAccount("1", "Artem", 10000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
 
         // Assert
         assertEquals(10000, account.getBalance());
@@ -15,7 +15,7 @@ class DebitAccountTest {
     @Test
     void depositIncreasesBalance() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 1000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
         // Act
         account.deposit(500);
@@ -27,7 +27,7 @@ class DebitAccountTest {
     @Test
     void zeroDepositDoesNotChangeBalance() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 1000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
         // Act
         account.deposit(0);
@@ -39,7 +39,7 @@ class DebitAccountTest {
     @Test
     void negativeDepositDoesNotChangeBalance() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 1000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
         // Act
         account.deposit(-200);
@@ -51,7 +51,7 @@ class DebitAccountTest {
     @Test
     void withdrawDecreasesBalance() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 10000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
 
         // Act
         boolean result = account.withdraw(8000);
@@ -64,7 +64,7 @@ class DebitAccountTest {
     @Test
     void cannotWithdrawMoreThanBalance() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 2000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 2000);
 
         // Act
         boolean result = account.withdraw(3000);
@@ -77,7 +77,7 @@ class DebitAccountTest {
     @Test
     void zeroWithdrawIsNotAllowed() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 1000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
         // Act
         boolean result = account.withdraw(0);
@@ -90,7 +90,7 @@ class DebitAccountTest {
     @Test
     void negativeWithdrawIsNotAllowed() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 1000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
         // Act
         boolean result = account.withdraw(-500);

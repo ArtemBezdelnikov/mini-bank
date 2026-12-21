@@ -6,8 +6,8 @@ class TransferServiceTest {
     @Test
     void successfulTransferUpdatesBothBalances() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 10000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -22,8 +22,8 @@ class TransferServiceTest {
     @Test
     void failedTransferDoesNotChangeAnyBalance() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 1000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -38,8 +38,8 @@ class TransferServiceTest {
     @Test
     void cannotTransferNegativeAmount() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 5000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 5000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -54,8 +54,8 @@ class TransferServiceTest {
     @Test
     void cannotTransferZeroAmount() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 5000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 5000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -70,7 +70,7 @@ class TransferServiceTest {
     @Test
     void cannotTransferToSameAccount() {
         // Arrange
-        DebitAccount account = new DebitAccount("1", "Artem", 5000);
+        DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 5000);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -84,8 +84,8 @@ class TransferServiceTest {
     @Test
     void commissionIsWithdrawnFromSenderAndReceiverGetsExactAmount() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 20000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 1000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 20000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 1000);
         TransferService service = new TransferService(new PercentCommission(1), new ConsoleNotificationService());
 
         // Act
@@ -100,8 +100,8 @@ class TransferServiceTest {
     @Test
     void transferFailsIfNotEnoughFundsIncludingCommission() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 10050);
-        DebitAccount to = new DebitAccount("2", "Ivan", 1000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10050);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 1000);
         TransferService service = new TransferService(new PercentCommission(1), new ConsoleNotificationService());
 
         // Act
@@ -116,8 +116,8 @@ class TransferServiceTest {
     @Test
     void transferFromDebitToSavings() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 5000);
-        SavingsAccount to = new SavingsAccount("2", "Ivan", 1000, 500);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 5000);
+        SavingsAccount to = new SavingsAccount(new AccountNumber("0000000002"), "Ivan", 1000, 500);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -132,8 +132,8 @@ class TransferServiceTest {
     @Test
     void transferFromCreditToDebit() {
         // Arrange
-        CreditAccount from = new CreditAccount("1", "Artem", 1000, 5000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 500);
+        CreditAccount from = new CreditAccount(new AccountNumber("0000000001"), "Artem", 1000, 5000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 500);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -148,8 +148,8 @@ class TransferServiceTest {
     @Test
     void transferFromSavingsToDebit() {
         // Arrange
-        SavingsAccount from = new SavingsAccount("1", "Artem", 5000, 1000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 500);
+        SavingsAccount from = new SavingsAccount(new AccountNumber("0000000001"), "Artem", 5000, 1000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 500);
         TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
 
         // Act
@@ -164,8 +164,8 @@ class TransferServiceTest {
     @Test
     void sendsExactlyOneNotificationOnSuccessfulTransfer() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 10000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         FakeNotificationService notificationService = new FakeNotificationService();
         TransferService service = new TransferService(new NoCommission(), notificationService);
 
@@ -180,8 +180,8 @@ class TransferServiceTest {
     @Test
     void doesNotSendNotificationOnFailedTransfer() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 1000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         FakeNotificationService notificationService = new FakeNotificationService();
         TransferService service = new TransferService(new NoCommission(), notificationService);
 
@@ -197,8 +197,8 @@ class TransferServiceTest {
     @Test
     void notificationMessageMatchesExpectedText() {
         // Arrange
-        DebitAccount from = new DebitAccount("1", "Artem", 10000);
-        DebitAccount to = new DebitAccount("2", "Ivan", 2000);
+        DebitAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
+        DebitAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
         FakeNotificationService notificationService = new FakeNotificationService();
         TransferService service = new TransferService(new NoCommission(), notificationService);
 

@@ -1,11 +1,14 @@
 import java.util.Objects;
 
 public abstract class BankAccount {
-    private final String number;
+    private final AccountNumber number;
     private final String owner;
     private double balance;
 
-    protected BankAccount(String number, String owner, double initialBalance) {
+    protected BankAccount(AccountNumber number, String owner, double initialBalance) {
+        if (number == null) {
+            throw new IllegalArgumentException("Account number cannot be null");
+        }
         if (initialBalance < 0) {
             throw new IllegalArgumentException("Initial balance cannot be negative");
         }
@@ -14,7 +17,7 @@ public abstract class BankAccount {
         this.balance = initialBalance;
     }
 
-    public String getNumber() {
+    public AccountNumber getNumber() {
         return number;
     }
 
