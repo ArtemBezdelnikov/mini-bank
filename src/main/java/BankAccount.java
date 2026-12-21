@@ -36,4 +36,13 @@ public abstract class BankAccount {
     protected void setBalance(double newBalance) {
         this.balance = newBalance;
     }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() + "{\n"
+                + " number='" + number + "',\n"
+                + " owner='" + owner + "',\n"
+                + " balance=" + balance + "\n"
+                + "}";
+    }
 }
