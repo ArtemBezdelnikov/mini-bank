@@ -5,100 +5,56 @@ class DebitAccountTest {
 
     @Test
     void initialBalanceIsSaved() {
-        // Arrange & Act
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
-
-        // Assert
         assertEquals(10000, account.getBalance());
     }
 
     @Test
     void depositIncreasesBalance() {
-        // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
-
-        // Act
         account.deposit(500);
-
-        // Assert
         assertEquals(1500, account.getBalance());
     }
 
     @Test
     void zeroDepositThrowsException() {
-        // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
-
-        // Act & Assert
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> account.deposit(0)
-        );
+        assertThrows(IllegalArgumentException.class, () -> account.deposit(0));
         assertEquals(1000, account.getBalance());
     }
 
     @Test
     void negativeDepositThrowsException() {
-        // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
-
-        // Act & Assert
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> account.deposit(-100)
-        );
+        assertThrows(IllegalArgumentException.class, () -> account.deposit(-100));
         assertEquals(1000, account.getBalance());
     }
 
     @Test
     void withdrawDecreasesBalance() {
-        // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 10000);
-
-        // Act
-        boolean result = account.withdraw(8000);
-
-        // Assert
-        assertTrue(result);
+        account.withdraw(8000);
         assertEquals(2000, account.getBalance());
     }
 
     @Test
     void cannotWithdrawMoreThanBalance() {
-        // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 2000);
-
-        // Act
-        boolean result = account.withdraw(3000);
-
-        // Assert
-        assertFalse(result);
+        assertThrows(InsufficientFundsException.class, () -> account.withdraw(3000));
         assertEquals(2000, account.getBalance());
     }
 
     @Test
-    void zeroWithdrawIsNotAllowed() {
-        // Arrange
+    void zeroWithdrawThrowsException() {
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
-
-        // Act
-        boolean result = account.withdraw(0);
-
-        // Assert
-        assertFalse(result);
+        assertThrows(IllegalArgumentException.class, () -> account.withdraw(0));
         assertEquals(1000, account.getBalance());
     }
 
     @Test
-    void negativeWithdrawIsNotAllowed() {
-        // Arrange
+    void negativeWithdrawThrowsException() {
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
-
-        // Act
-        boolean result = account.withdraw(-500);
-
-        // Assert
-        assertFalse(result);
+        assertThrows(IllegalArgumentException.class, () -> account.withdraw(-500));
         assertEquals(1000, account.getBalance());
     }
 }

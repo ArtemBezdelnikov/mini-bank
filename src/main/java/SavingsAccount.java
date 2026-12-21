@@ -11,11 +11,7 @@ public class SavingsAccount extends BankAccount {
     }
 
     @Override
-    public boolean withdraw(double amount) {
-        if (amount <= 0 || getBalance() - amount < minimumBalance) {
-            return false;
-        }
-        setBalance(getBalance() - amount);
-        return true;
+    public double getAvailableAmount() {
+        return getBalance() - minimumBalance;
     }
 }

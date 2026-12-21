@@ -11,11 +11,7 @@ public class CreditAccount extends BankAccount {
     }
 
     @Override
-    public boolean withdraw(double amount) {
-        if (amount <= 0 || getBalance() - amount < -creditLimit) {
-            return false;
-        }
-        setBalance(getBalance() - amount);
-        return true;
+    public double getAvailableAmount() {
+        return getBalance() + creditLimit;
     }
 }

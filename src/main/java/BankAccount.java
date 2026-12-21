@@ -36,7 +36,17 @@ public abstract class BankAccount {
         balance += amount;
     }
 
-    public abstract boolean withdraw(double amount);
+    public void withdraw(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        if (amount > getAvailableAmount()) {
+            throw new InsufficientFundsException("Insufficient funds");
+        }
+        setBalance(getBalance() - amount);
+    }
+
+    public abstract double getAvailableAmount();
 
     protected void setBalance(double newBalance) {
         this.balance = newBalance;

@@ -14,21 +14,16 @@ public class TransferService {
     }
 
     public boolean transfer(BankAccount from, BankAccount to, double amount) {
-        if (from == null || to == null) {
-            return false;
-        }
-        if (amount <= 0) {
-            return false;
-        }
-        if (from == to) {
+        if (amount <= 0 || from == null || to == null || from.equals(to)) {
             return false;
         }
 
         double commission = commissionPolicy.calculate(amount);
-        double totalToWithdraw = amount + commission;
+        double totalAmount = amount + commission;
 
-        boolean withdrawn = from.withdraw(totalToWithdraw);
-        if (!withdrawn) {
+        try {
+            from.withdraw(totalAmount);
+        } catch (IllegalArgumentException | InsufficientFundsException e) {
             return false;
         }
 
