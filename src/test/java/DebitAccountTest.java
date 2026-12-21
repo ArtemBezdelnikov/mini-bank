@@ -25,26 +25,28 @@ class DebitAccountTest {
     }
 
     @Test
-    void zeroDepositDoesNotChangeBalance() {
+    void zeroDepositThrowsException() {
         // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
-        // Act
-        account.deposit(0);
-
-        // Assert
+        // Act & Assert
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> account.deposit(0)
+        );
         assertEquals(1000, account.getBalance());
     }
 
     @Test
-    void negativeDepositDoesNotChangeBalance() {
+    void negativeDepositThrowsException() {
         // Arrange
         DebitAccount account = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
 
-        // Act
-        account.deposit(-200);
-
-        // Assert
+        // Act & Assert
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> account.deposit(-100)
+        );
         assertEquals(1000, account.getBalance());
     }
 

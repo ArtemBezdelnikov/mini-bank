@@ -31,7 +31,7 @@ public abstract class BankAccount {
 
     public void deposit(double amount) {
         if (amount <= 0) {
-            return;
+            throw new IllegalArgumentException("Amount must be positive");
         }
         balance += amount;
     }
