@@ -66,4 +66,19 @@ class TransferServiceExceptionsTest {
         );
         assertEquals("Transfer limit exceeded", ex.getMessage());
     }
+
+    @Test
+    void failedTransferDoesNotChangeBalances() {
+        BankAccount from = new DebitAccount(new AccountNumber("0000000001"), "Artem", 1000);
+        BankAccount to = new DebitAccount(new AccountNumber("0000000002"), "Ivan", 2000);
+        TransferService service = new TransferService(new NoCommission(), new ConsoleNotificationService());
+
+        assertThrows(
+                InsufficientFundsException.class,
+                () -> service.transfer(from, to, 5000)
+        );
+
+        assertEquals(1000, from.getBalance());
+        assertEquals(2000, to.getBalance());
+    }
 }
