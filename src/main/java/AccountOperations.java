@@ -14,4 +14,12 @@ public final class AccountOperations {
         }
         return total;
     }
+
+    public static void addDemoDebitAccounts(List<? super DebitAccount> target) {
+        if (target == null) {
+            throw new IllegalArgumentException("Target list cannot be null");
+        }
+        target.add(new DebitAccount(new AccountNumber("1000000001"), "Demo User 1", 1000));
+        target.add(new DebitAccount(new AccountNumber("1000000002"), "Demo User 2", 2000));
+    }
 }

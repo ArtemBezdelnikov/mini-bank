@@ -1,4 +1,5 @@
 import org.junit.jupiter.api.Test;
+import java.util.ArrayList;
 import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -44,5 +45,26 @@ class AccountOperationsTest {
     void totalBalanceOfEmptyListIsZero() {
         List<DebitAccount> empty = List.of();
         assertEquals(0, AccountOperations.totalBalance(empty));
+    }
+
+    @Test
+    void addDemoDebitAccountsWorksWithDebitAccountList() {
+        List<DebitAccount> target = new ArrayList<>();
+        AccountOperations.addDemoDebitAccounts(target);
+        assertEquals(2, target.size());
+    }
+
+    @Test
+    void addDemoDebitAccountsWorksWithBankAccountList() {
+        List<BankAccount> target = new ArrayList<>();
+        AccountOperations.addDemoDebitAccounts(target);
+        assertEquals(2, target.size());
+    }
+
+    @Test
+    void addDemoDebitAccountsWorksWithObjectList() {
+        List<Object> target = new ArrayList<>();
+        AccountOperations.addDemoDebitAccounts(target);
+        assertEquals(2, target.size());
     }
 }
