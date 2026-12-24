@@ -1,6 +1,6 @@
 import java.util.Objects;
 
-public abstract class BankAccount {
+public abstract class BankAccount implements Identifiable<AccountNumber> {
     private final AccountNumber number;
     private final String owner;
     private double balance;
@@ -15,6 +15,11 @@ public abstract class BankAccount {
         this.number = number;
         this.owner = owner;
         this.balance = initialBalance;
+    }
+
+    @Override
+    public AccountNumber getId() {
+        return number;
     }
 
     public AccountNumber getNumber() {
