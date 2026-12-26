@@ -99,4 +99,31 @@ class TransactionJournalTest {
         assertEquals(2, remaining.size());
         assertEquals(List.of(success1, success2), remaining);
     }
+
+    @Test
+    void findByAccountReturnsOnlyMatchingTransactionsInOrder() {
+        TransactionJournal journal = new TransactionJournal();
+        AccountNumber acc1 = new AccountNumber("0000000001");
+        AccountNumber acc2 = new AccountNumber("0000000002");
+
+        Transaction tx1 = new Transaction(1L, TransactionType.TRANSFER, acc1, 1000, TransactionStatus.SUCCESS);
+        Transaction tx2 = new Transaction(2L, TransactionType.TRANSFER, acc2, 2000, TransactionStatus.SUCCESS);
+        Transaction tx3 = new Transaction(3L, TransactionType.WITHDRAWAL, acc1, 500, TransactionStatus.SUCCESS);
+
+        journal.add(tx1);
+        journal.add(tx2);
+        journal.add(tx3);
+
+        List<Transaction> found = journal.findByAccount(new AccountNumber("0000000001"));
+        assertEquals(List.of(tx1, tx3), found);
+    }
+
+    @Test
+    void findByAccountReturnsEmptyListWhenNoMatches() {
+        TransactionJournal journal = new TransactionJournal();
+        journal.add(new Transaction(1L, TransactionType.DEPOSIT, new AccountNumber("0000000001"), 1000, TransactionStatus.SUCCESS));
+
+        List<Transaction> found = journal.findByAccount(new AccountNumber("9999999999"));
+        assertTrue(found.isEmpty());
+    }
 }
