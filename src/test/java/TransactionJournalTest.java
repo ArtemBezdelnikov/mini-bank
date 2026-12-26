@@ -79,4 +79,24 @@ class TransactionJournalTest {
         assertThrows(InsufficientFundsException.class, () -> service.transfer(from, to, 3000));
         assertEquals(0, journal.size());
     }
+
+    @Test
+    void removeRejectedRemovesOnlyRejectedTransactionsSafely() {
+        TransactionJournal journal = new TransactionJournal();
+        Transaction success1 = new Transaction(1L, TransactionType.DEPOSIT, new AccountNumber("0000000001"), 1000, TransactionStatus.SUCCESS);
+        Transaction rejected1 = new Transaction(2L, TransactionType.TRANSFER, new AccountNumber("0000000001"), 5000, TransactionStatus.REJECTED);
+        Transaction success2 = new Transaction(3L, TransactionType.WITHDRAWAL, new AccountNumber("0000000001"), 300, TransactionStatus.SUCCESS);
+        Transaction rejected2 = new Transaction(4L, TransactionType.TRANSFER, new AccountNumber("0000000002"), 9000, TransactionStatus.REJECTED);
+
+        journal.add(success1);
+        journal.add(rejected1);
+        journal.add(success2);
+        journal.add(rejected2);
+
+        journal.removeRejected();
+
+        List<Transaction> remaining = journal.findAll();
+        assertEquals(2, remaining.size());
+        assertEquals(List.of(success1, success2), remaining);
+    }
 }
