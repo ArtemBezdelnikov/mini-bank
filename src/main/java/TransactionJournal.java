@@ -4,12 +4,25 @@ import java.util.List;
 
 public class TransactionJournal {
     private final List<Transaction> transactions = new ArrayList<>();
+    private final TransactionIndex index;
+
+    public TransactionJournal() {
+        this(new TransactionIndex());
+    }
+
+    public TransactionJournal(TransactionIndex index) {
+        if (index == null) {
+            throw new IllegalArgumentException("Transaction index must not be null");
+        }
+        this.index = index;
+    }
 
     public void add(Transaction transaction) {
         if (transaction == null) {
             throw new IllegalArgumentException("Transaction must not be null");
         }
         transactions.add(transaction);
+        index.add(transaction);
     }
 
     public List<Transaction> findAll() {
@@ -17,16 +30,7 @@ public class TransactionJournal {
     }
 
     public List<Transaction> findByAccount(AccountNumber number) {
-        List<Transaction> result = new ArrayList<>();
-        if (number == null) {
-            return result;
-        }
-        for (Transaction tx : transactions) {
-            if (tx.account().equals(number)) {
-                result.add(tx);
-            }
-        }
-        return result;
+        return index.findByAccount(number);
     }
 
     public void removeRejected() {
