@@ -36,4 +36,19 @@ public class BankService {
         }
         return accounts.deleteById(number);
     }
+
+    public void transfer(AccountNumber fromNumber, AccountNumber toNumber, double amount) {
+        if (fromNumber == null || toNumber == null) {
+            throw new IllegalArgumentException("Account numbers cannot be null");
+        }
+        BankAccount from = accounts.findById(fromNumber);
+        if (from == null) {
+            throw new IllegalArgumentException("Source account not found: " + fromNumber);
+        }
+        BankAccount to = accounts.findById(toNumber);
+        if (to == null) {
+            throw new IllegalArgumentException("Target account not found: " + toNumber);
+        }
+        transferService.transfer(from, to, amount);
+    }
 }
